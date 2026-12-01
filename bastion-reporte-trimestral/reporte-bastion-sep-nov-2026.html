@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bastión · Reporte Trimestral RRSS</title>
+<meta name="description" content="Informe trimestral de redes sociales de Bastión — Instagram y LinkedIn, septiembre a noviembre 2026, con los primeros resultados de la Fase 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --ink:#1C1C1C; --paper:#FFFFFF; --cream:#F6FBE8; --cream-2:#EEF4DD;
+  --green:#55B74E; --green-deep:#013528; --green-2:#125B48; --green-3:#8CCC7F; --green-4:#B9DFA9;
+  --grey:#6F6F6F; --grey-l:#9A9A9A; --line:#E2E8D5; --line-d:#1C5443;
+  --gold:#F2B705;
+  --disp:'Oswald',system-ui,sans-serif;
+  --sans:'Montserrat',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;}
+
+/* ---------- slide base ---------- */
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--sans);color:var(--ink);}
+.s-paper{background:var(--paper);}
+.s-cream{background:
+   radial-gradient(130% 120% at 88% 8%, #FFFFFF 0%, var(--cream) 46%, var(--cream-2) 100%);}
+.s-green{background:
+   radial-gradient(120% 130% at 18% 8%, #0A4435 0%, var(--green-deep) 58%, #002018 100%);
+   color:#F3F8EC;}
+.s-green .muted{color:#AFC9BC;}
+
+/* ---------- shared pieces ---------- */
+.pad{position:absolute;inset:0;padding:96px 132px 92px;}
+.ruler{position:absolute;left:74px;top:120px;bottom:120px;width:8px;border-radius:8px;
+   background:repeating-linear-gradient(to bottom,var(--green) 0 18px,transparent 18px 30px);opacity:.9;}
+.s-green .ruler{background:repeating-linear-gradient(to bottom,var(--green-3) 0 18px,transparent 18px 30px);opacity:.8;}
+.kicker{font-family:var(--sans);font-weight:600;font-size:21px;letter-spacing:.26em;text-transform:uppercase;color:var(--green-2);display:flex;align-items:center;gap:16px;}
+.s-green .kicker{color:var(--green-3);}
+.kicker .dot{width:10px;height:10px;border-radius:50%;background:var(--green);}
+.pagefoot{position:absolute;left:132px;right:132px;bottom:46px;display:flex;align-items:center;justify-content:space-between;
+   font-family:var(--sans);font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-l);}
+.s-green .pagefoot{color:#6E8C7F;}
+.pagefoot .wm{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.18em;color:var(--green-2);}
+.s-green .pagefoot .wm{color:#CDE3C2;}
+.pagefoot .wm svg{width:22px;height:22px;}
+
+h1,h2,h3{font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em;}
+.title{font-size:92px;line-height:.93;}
+.title .g{color:var(--green);}
+.s-green .title .g{color:var(--green-3);}
+.lede{font-family:var(--sans);font-weight:500;font-size:26px;line-height:1.5;color:var(--grey);max-width:980px;}
+.s-green .lede{color:#CFE1D6;}
+.muted{color:var(--grey);}
+.strong{color:var(--ink);font-weight:700;}
+.s-green .strong{color:#FFF;}
+
+/* chips / pills */
+.chip{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+   padding:12px 26px;border-radius:40px;background:var(--green);color:#fff;}
+.chip-out{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:600;font-size:18px;letter-spacing:.16em;text-transform:uppercase;
+   padding:11px 26px;border-radius:40px;border:2px solid var(--green-2);color:var(--green-2);background:transparent;}
+.s-green .chip-out{border-color:var(--green-3);color:var(--green-3);}
+.tag-plat{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-2);}
+.s-green .tag-plat{color:var(--green-3);}
+
+/* leaf bullet */
+.leaf{width:26px;height:26px;flex:0 0 auto;color:var(--green);}
+.s-green .leaf{color:var(--green-3);}
+
+/* metric cards */
+.kpi{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:30px 30px 26px;display:flex;flex-direction:column;gap:6px;}
+.s-green .kpi{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);}
+.kpi .n{font-family:var(--disp);font-weight:700;font-size:70px;line-height:.9;color:var(--green-deep);letter-spacing:.01em;}
+.s-green .kpi .n{color:#EAF6E2;}
+.kpi .n.accent{color:var(--green);}
+.s-green .kpi .n.accent{color:var(--green-3);}
+.kpi .l{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:.02em;color:var(--grey);line-height:1.3;text-transform:none;}
+.s-green .kpi .l{color:#B7CEC2;}
+.kpi .sub{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--green-2);letter-spacing:.02em;}
+.s-green .kpi .sub{color:var(--green-3);}
+.kpi.hero{background:var(--green-deep);border-color:var(--green-deep);}
+.kpi.hero .n{color:#fff;}.kpi.hero .n.accent{color:var(--green-3);}
+.kpi.hero .l{color:#BCD3C6;}
+
+/* delta pill */
+.delta{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:.02em;
+   padding:5px 13px;border-radius:30px;background:rgba(85,183,78,.14);color:var(--green-2);width:max-content;}
+.s-green .delta{background:rgba(139,204,127,.18);color:#CDE9BF;}
+.delta.down{background:rgba(120,120,120,.14);color:#6b6b6b;}
+.s-green .delta.down{background:rgba(255,255,255,.10);color:#AFC9BC;}
+
+/* ---------- charts ---------- */
+.bars{display:flex;align-items:flex-end;gap:var(--g,70px);height:var(--h,440px);}
+.bar{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+.bar .col{width:100%;max-width:150px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--green-3),var(--green));box-shadow:inset 0 0 0 1px rgba(0,0,0,.02);}
+.bar.peak .col{background:linear-gradient(180deg,#2F8E4A,var(--green-deep));}
+.s-green .bar .col{background:linear-gradient(180deg,#CDE9BF,var(--green-3));}
+.s-green .bar.peak .col{background:linear-gradient(180deg,#8BE37A,var(--green));}
+.bar .v{font-family:var(--disp);font-weight:600;font-size:40px;color:var(--green-deep);margin-bottom:14px;letter-spacing:.01em;}
+.s-green .bar .v{color:#EAF6E2;}
+.bar.peak .v{color:var(--green-2);}
+.s-green .bar.peak .v{color:var(--green-3);}
+.bar .x{font-family:var(--sans);font-weight:600;font-size:21px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:20px;}
+.s-green .bar .x{color:#B7CEC2;}
+.baseline{height:2px;background:var(--line);margin-top:0;}
+.s-green .baseline{background:rgba(255,255,255,.16);}
+
+/* grouped bars */
+.gcol{display:flex;gap:10px;align-items:flex-end;height:100%;width:100%;justify-content:center;}
+.gcol .col{width:52px;border-radius:9px 9px 0 0;}
+.col.a{background:linear-gradient(180deg,var(--green-3),var(--green));}
+.col.b{background:linear-gradient(180deg,#2F8E4A,var(--green-deep));}
+.s-green .col.a{background:linear-gradient(180deg,#CDE9BF,var(--green-3));}
+.s-green .col.b{background:linear-gradient(180deg,#8BE37A,var(--green));}
+
+.legend{display:flex;gap:30px;font-family:var(--sans);font-weight:600;font-size:18px;color:var(--grey);align-items:center;}
+.s-green .legend{color:#B7CEC2;}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block;margin-right:9px;vertical-align:-2px;}
+
+/* table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 10px;font-family:var(--sans);}
+.tbl th{font-weight:700;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);text-align:right;padding:6px 26px 14px;border-bottom:2px solid var(--line);}
+.tbl th:first-child{text-align:left;}
+.tbl td{font-weight:600;font-size:27px;color:var(--ink);background:#fff;padding:20px 26px;text-align:right;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.tbl td:first-child{text-align:left;font-weight:600;font-size:22px;color:var(--green-deep);border-left:1px solid var(--line);border-radius:12px 0 0 12px;}
+.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0;}
+.tbl tr.best td{background:#EEF7E6;border-color:#CDE9BF;color:var(--green-deep);}
+.tbl tr.best td .d{color:var(--green-2);font-weight:700;}
+.tbl .d{display:block;font-size:16px;font-weight:600;color:var(--green-2);letter-spacing:.02em;margin-top:2px;}
+
+/* note */
+.note{font-family:var(--sans);font-weight:500;font-size:19px;line-height:1.55;color:var(--grey-l);max-width:1180px;}
+.s-green .note{color:#7F9A8C;}
+.note b{color:var(--grey);font-weight:700;}
+.s-green .note b{color:#AFC9BC;}
+
+/* ghost deco */
+.ghost{position:absolute;pointer-events:none;color:var(--green);opacity:.07;}
+.s-green .ghost{color:#8BE37A;opacity:.10;}
+
+/* learning / step cards */
+.lcard{border:1.5px solid rgba(255,255,255,.16);border-radius:16px;padding:34px 34px 30px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:14px;}
+.s-paper .lcard,.s-cream .lcard{border-color:var(--line);background:#fff;}
+.lcard .hd{display:flex;align-items:center;gap:16px;}
+.lcard .ix{font-family:var(--disp);font-weight:600;font-size:30px;color:var(--green-3);}
+.s-paper .lcard .ix,.s-cream .lcard .ix{color:var(--green);}
+.lcard h3{font-size:30px;line-height:1.02;}
+.lcard p{font-family:var(--sans);font-weight:500;font-size:20px;line-height:1.45;color:#CFE1D6;}
+.s-paper .lcard p,.s-cream .lcard p{color:var(--grey);}
+
+/* donut center */
+.donut-wrap{position:relative;width:420px;height:420px;}
+.donut-wrap .cc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.donut-wrap .cc .big{font-family:var(--disp);font-weight:700;font-size:96px;color:var(--green-deep);line-height:.9;}
+.donut-wrap .cc .cap{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:.06em;color:var(--grey);margin-top:8px;text-align:center;max-width:230px;}
+
+/* cover logo */
+.blogo{width:360px;height:192px;background-size:contain;background-repeat:no-repeat;background-position:left center;}
+
+/* ================= VIEWER ================= */
+:root{--page:#E7EEDD;--panel:#fff;--vtxt:#17201a;--vsub:#5d6b5f;--vacc:#2F8E4A;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0C120E;--panel:#111713;--vtxt:#e8f0e6;--vsub:#8aa093;--vacc:#8BE37A;}}
+:root[data-theme="dark"]{--page:#0C120E;--panel:#111713;--vtxt:#e8f0e6;--vsub:#8aa093;--vacc:#8BE37A;}
+html,body{margin:0;background:var(--page);}
+.viewer{max-width:1300px;margin:0 auto;padding:40px 22px 90px;}
+.vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 6px 30px;font-family:'Montserrat',sans-serif;color:var(--vtxt);}
+.vhead .t{font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;}
+.vhead .t b{color:var(--vacc);font-weight:800;}
+.vhead .m{font-size:13px;letter-spacing:.12em;color:var(--vsub);text-transform:uppercase;font-weight:600;}
+.deck{display:flex;flex-direction:column;gap:26px;}
+.stage{position:relative;width:100%;aspect-ratio:1920/1080;overflow:hidden;border-radius:16px;background:var(--panel);box-shadow:0 14px 40px rgba(0,0,0,.22);}
+.stage>.slide{position:absolute;top:0;left:0;transform-origin:top left;}
+.vfoot{margin:40px 6px 0;font-family:'Montserrat',sans-serif;font-size:12.5px;letter-spacing:.1em;color:var(--vsub);text-transform:uppercase;text-align:center;font-weight:600;}
+@media (max-width:640px){.viewer{padding:20px 14px 54px;}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="leaf">
+   <path d="M13 24 C13 16 13 9 13 4" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <path d="M13 11 C13 5 17 1.5 23 1.5 C23 7 19 11 13 11 Z" fill="currentColor"/>
+   <path d="M13 15 C13 9.5 9.5 6 3.5 6 C3.5 11.5 7 15 13 15 Z" fill="currentColor"/>
+   <path d="M13 8 C13 3.6 16 1 20.5 1 C20.5 5.4 17.5 8 13 8 Z" fill="currentColor" opacity=".75"/>
+ </g>
+ <g id="sprout">
+   <path d="M60 118 C60 86 60 60 60 30" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M60 58 C60 30 78 12 108 12 C108 40 90 58 60 58 Z" fill="currentColor"/>
+   <path d="M60 74 C60 46 42 28 12 28 C12 56 30 74 60 74 Z" fill="currentColor"/>
+   <path d="M60 40 C60 18 74 4 96 4 C96 26 82 40 60 40 Z" fill="currentColor" opacity=".7"/>
+ </g>
+</defs></svg>
+
+<div class="viewer">
+ <div class="vhead">
+   <div class="t">BASTIÓN <b>×</b> REPORTE TRIMESTRAL DE REDES</div>
+   <div class="m">Instagram · LinkedIn — Sep → Nov 2026 · Primeros resultados Fase 2</div>
+ </div>
+ <div class="deck" id="deck">
+
+<!-- 01 PORTADA -->
+<div class="stage"><section class="slide s-cream">
+  <svg class="ghost" style="right:-150px;bottom:-200px;width:720px;height:720px" viewBox="0 0 120 126"><use href="#sprout"/></svg>
+  <div class="pad">
+    <div class="blogo" style="width:330px;height:176px;background-image:url('data:image/png;base64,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l+Lj/y/gH3NhneDCzu1d+Yhb7PEDpz+/Tg+fl3OTn+3p73OffC6T37wXP3nOq9Z+f28dx3//1xfnsa0v4B+eZw5p99NuP8daHP/66mn+PemJ1lPy4W98NoD10T+3a3b8xvNycuNpGV95Tk7zVsSXP737ARJ5F6HRh7xZ6PwcPHMBHvP3NOez8uLu/EcS6FV/xy7vlTTXlemp88KL1h/V4wtHv++qrRcMDB40Kb4sbBSqcMMX3Vg34eq6tm1P0AEQET9UCAAMkSIpEM8IEBCfeADUvmJC2gxccaVaQbSJIOnlQ7Qod91vXQthTdVBO2QnQxoaomDCh8Ohh5wSI0hRSqCsD+dZSGETcAY75RuFlVa40rbRViUPz+0R3JKugupoKAAdBVyHYK0kZmw4Kjyp4BUEgoFKFFyhDVfqAQJotgJhDlDIXFopNHu9hnWuaZh8Pz6zgGtppY/ZoVqAdH3si0bDdFurur1KD3sO2cuQNQ1bdsVqJQoOh8qlWadE42/TvMkQm4HAE2QnRSLS0bTdFjYePVQojw0Vax0bwTkHASAicASUg0BECOCSYxR0odp5qG6Au84yTgEmghtuQvUMz8sBWtCP4jre7F1ttCJXKmIk78E6GWx/WEBaGjhmSzU/Zz1nLCDqvupbjIUcstBOob2Gf7pWtoyBsQ4II0Ap3CERwNOATwSAUuRe9Us6Cn5T488xWyiXXf6RtPyqodBT0S/w6/g2X4cEDyh5UlyGFEiJVL+CVHZwNGVGyDBhXMkNIJ8cKTOP0The9oySI8uDyS3mMiS/SC6Rud3k+FlpgW1Y3l+bh0mVlEim3lsicwdP3G+LYL/t38fBAHzsJzU5Esc6OBg/boc/gLH3yZHtOj1AOOZxLWEGoi9CDPFuMQvxd5C7Bc8LSD4hWCaX96xTHhOPzZJLfcNY/dZx+vNy3O6F7TanQ0AqS3fk8197dWyCMABFUfRjIdjr/r24g4tkCRFrjWSFpLhwHpwNHtxd3Q7663l1ecwy1/s8V18AIEfIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIEzIASBMyAEgTMgBIGw5zcxntr0AgIz/3j+phSKuefiYWQAAAABJRU5ErkJggg==')"></div>
+    <div style="margin-top:74px;max-width:1500px">
+      <div class="chip-out" style="margin-bottom:30px">Informe trimestral de redes sociales</div>
+      <h1 class="title" style="font-size:132px">MANTENER<br>EL FUTURO <span class="g">EN PIE</span></h1>
+      <p class="lede" style="margin-top:38px;font-size:27px;max-width:1420px">Resultados de Instagram y LinkedIn · Septiembre a noviembre 2026<br>Primeros resultados de la <b class="strong">Fase 2</b> de la campaña <b class="strong">Keeping the Future Standing</b>.</p>
+    </div>
+    <div style="position:absolute;left:132px;bottom:54px;display:flex;gap:16px;align-items:center">
+      <span class="tag-plat"><svg class="leaf"><use href="#leaf"/></svg> Instagram</span>
+      <span style="color:var(--line);font-size:22px">/</span>
+      <span class="tag-plat">LinkedIn</span>
+    </div>
+  </div>
+  <div class="pagefoot"><span></span><span class="muted">01 · 15</span></div>
+</section></div>
+
+<!-- 02 CONTEXTO -->
+<div class="stage"><section class="slide s-green">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Contexto estratégico</div>
+    <h2 class="title" style="margin-top:30px;max-width:1300px">DE LA URGENCIA<br>A LA <span class="g">CONTINUIDAD</span></h2>
+    <p class="lede" style="margin-top:34px;max-width:1240px">La Fase 1 se ordenó alrededor de la emergencia y la movilización inmediata. La Fase 2 cambia el objetivo: <b class="strong">sostener el interés, fortalecer la confianza, visibilizar el impacto de las donaciones y captar nuevos donantes</b>.</p>
+
+    <!-- timeline -->
+    <div style="position:absolute;left:132px;right:132px;bottom:170px">
+      <div style="position:relative;height:4px;background:rgba(255,255,255,.18);border-radius:4px">
+        <div style="position:absolute;left:0;top:0;height:4px;width:46%;background:var(--green-3);border-radius:4px"></div>
+        <!-- markers -->
+        <div style="position:absolute;left:0;top:-9px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--green-3);transform:translateX(-4px)"></div>
+        <div style="position:absolute;left:46%;top:-15px;width:34px;height:34px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 7px rgba(242,183,5,.22);transform:translateX(-17px)"></div>
+        <div style="position:absolute;left:100%;top:-9px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.4);transform:translateX(-18px)"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:26px;font-family:var(--sans)">
+        <div style="max-width:360px">
+          <div style="font-weight:700;font-size:22px;letter-spacing:.1em;color:#CDE3C2">1 SEP 2026</div>
+          <div style="font-size:19px;color:#AFC9BC;margin-top:6px">Inicio del período. Fase 1 en continuidad: comunicación de emergencia.</div>
+        </div>
+        <div style="max-width:420px;text-align:center">
+          <div style="font-weight:800;font-size:24px;letter-spacing:.08em;color:var(--gold)">21 OCT 2026 · LANZAMIENTO FASE 2</div>
+          <div style="font-size:19px;color:#CFE1D6;margin-top:6px">Keeping the Future Standing. Nuevo foco: sostener, visibilizar impacto y captar donantes.</div>
+        </div>
+        <div style="max-width:360px;text-align:right">
+          <div style="font-weight:700;font-size:22px;letter-spacing:.1em;color:#CDE3C2">30 NOV 2026</div>
+          <div style="font-size:19px;color:#AFC9BC;margin-top:6px">Cierre del período. 1er mes completo de Fase 2 medido.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>02 · 15</span></div>
+</section></div>
+
+<!-- 03 RESULTADOS GENERALES -->
+<div class="stage"><section class="slide s-paper">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Resultados generales del trimestre</div>
+    <h2 class="title" style="margin-top:26px;font-size:72px">DOS CANALES, <span class="g">UN MISMO IMPULSO</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px">
+      <!-- IG -->
+      <div>
+        <div class="tag-plat" style="margin-bottom:22px"><svg class="leaf"><use href="#leaf"/></svg> Instagram</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="kpi"><div class="n accent">36.600</div><div class="l">Visualizaciones</div></div>
+          <div class="kpi"><div class="n">78,5%</div><div class="l">Vistas de no seguidores</div></div>
+          <div class="kpi"><div class="n accent">+140</div><div class="l">Nuevos seguidores netos</div></div>
+          <div class="kpi"><div class="n">+14,2%</div><div class="l">Crecimiento de comunidad</div></div>
+        </div>
+      </div>
+      <!-- LinkedIn -->
+      <div>
+        <div class="tag-plat" style="margin-bottom:22px"><svg class="leaf"><use href="#leaf"/></svg> LinkedIn</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="kpi"><div class="n accent">5.402</div><div class="l">Impresiones orgánicas</div></div>
+          <div class="kpi"><div class="n">685</div><div class="l">Clics en contenido</div></div>
+          <div class="kpi"><div class="n accent">825</div><div class="l">Interacciones totales</div></div>
+          <div class="kpi"><div class="n">15,3%</div><div class="l">Tasa de interacción</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:92px">Instagram: 17 posteos y 6 reels. LinkedIn: 26 publicaciones, 100% orgánicas. <b>Las visualizaciones de Instagram y las impresiones de LinkedIn son métricas distintas: no se suman como un mismo alcance.</b></p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>03 · 15</span></div>
+</section></div>
+
+<!-- 04 IG VISIBILIDAD -->
+<div class="stage"><section class="slide s-cream">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Instagram · Evolución de la visibilidad</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">OCTUBRE ENCENDIÓ <span class="g">EL ALCANCE</span></h2>
+
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:end;margin-top:30px">
+      <div>
+        <div class="bars" style="--h:430px;--g:90px">
+          <div class="bar"><div class="v">8.600</div><div class="col" style="height:53.8%"></div><div class="x">Septiembre</div></div>
+          <div class="bar peak"><div class="v">16.000</div><div class="col" style="height:100%"></div><div class="x">Octubre</div></div>
+          <div class="bar"><div class="v">12.000</div><div class="col" style="height:75%"></div><div class="x">Noviembre</div></div>
+        </div>
+        <div class="baseline"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;padding-bottom:40px">
+        <div class="kpi hero"><div class="n accent">+87%</div><div class="l">Visualizaciones de octubre vs. septiembre</div></div>
+        <div class="kpi"><div class="n">+39,5%</div><div class="l">Noviembre se mantiene por encima de septiembre</div></div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:92px">El salto de octubre se concentró hacia fin de mes, en torno al lanzamiento de la Fase 2 (21/10). <b>Las visualizaciones son aproximadas y no equivalen a cuentas únicas alcanzadas.</b></p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>04 · 15</span></div>
+</section></div>
+
+<!-- 05 IG NUEVAS AUDIENCIAS -->
+<div class="stage"><section class="slide s-paper">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Instagram · Nuevas audiencias</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">CASI TODO EL ALCANCE <span class="g">ES GENTE NUEVA</span></h2>
+
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:90px;align-items:center;margin-top:46px">
+      <div class="donut-wrap">
+        <svg width="420" height="420" viewBox="0 0 42 42">
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#E6EFDC" stroke-width="6.4"></circle>
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="url(#gg)" stroke-width="6.4"
+            stroke-dasharray="78.5 21.5" stroke-dashoffset="25" stroke-linecap="butt"></circle>
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8CCC7F"/><stop offset="1" stop-color="#2F8E4A"/></linearGradient></defs>
+        </svg>
+        <div class="cc"><div class="big">78,5%</div><div class="cap">de las vistas vinieron de <b style="color:var(--green-2)">no seguidores</b></div></div>
+      </div>
+      <div>
+        <p class="lede" style="margin-bottom:34px">Alrededor de <b class="strong">28.700 visualizaciones</b> del trimestre provienen de cuentas que todavía no siguen a Bastión: la campaña está funcionando como puerta de entrada, no sólo hablándole a la comunidad ya ganada.</p>
+        <div style="display:flex;gap:18px">
+          <div class="kpi" style="flex:1"><div class="n" style="font-size:52px">81%</div><div class="l">Septiembre</div></div>
+          <div class="kpi" style="flex:1"><div class="n" style="font-size:52px">79%</div><div class="l">Octubre</div></div>
+          <div class="kpi" style="flex:1"><div class="n" style="font-size:52px">76%</div><div class="l">Noviembre</div></div>
+        </div>
+        <div class="delta" style="margin-top:20px">Share de no seguidores por mes — estable y alto</div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:92px">Promedio ponderado del trimestre: 78,5%. <b>Vista por no seguidores = exposición ante nuevas audiencias, no necesariamente cuentas únicas ni seguidores futuros.</b></p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>05 · 15</span></div>
+</section></div>
+
+<!-- 06 IG COMUNIDAD -->
+<div class="stage"><section class="slide s-cream">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Instagram · Crecimiento de comunidad</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">LA COMUNIDAD <span class="g">CRECIÓ 14,2%</span></h2>
+
+    <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:70px;margin-top:40px;align-items:center">
+      <!-- line + net-new -->
+      <div>
+        <svg viewBox="0 0 760 360" style="width:100%;height:auto">
+          <!-- grid baseline -->
+          <line x1="40" y1="312" x2="740" y2="312" stroke="#D8E4C9" stroke-width="2"/>
+          <!-- area -->
+          <path d="M70 196 L380 150 L690 116 L690 312 L70 312 Z" fill="url(#ar)" opacity=".5"/>
+          <path d="M70 196 L380 150 L690 116" fill="none" stroke="#2F8E4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCC7F"/><stop offset="1" stop-color="#F6FBE8"/></linearGradient></defs>
+          <!-- points + labels -->
+          <g font-family="Oswald" font-weight="600" fill="#013528">
+            <circle cx="70" cy="196" r="8" fill="#2F8E4A"/><text x="70" y="176" font-size="30" text-anchor="middle">997</text>
+            <circle cx="380" cy="150" r="8" fill="#2F8E4A"/><text x="380" y="130" font-size="30" text-anchor="middle">1.072</text>
+            <circle cx="690" cy="116" r="9" fill="#013528"/><text x="690" y="96" font-size="34" text-anchor="middle">1.123</text>
+          </g>
+          <g font-family="Montserrat" font-weight="600" font-size="22" fill="#6F6F6F" text-anchor="middle">
+            <text x="70" y="346">SEP</text><text x="380" y="346">OCT</text><text x="690" y="346">NOV</text>
+          </g>
+        </svg>
+        <div style="display:flex;gap:16px;margin-top:10px">
+          <div class="delta">+14 seguidores · sep</div>
+          <div class="delta">+75 · oct</div>
+          <div class="delta">+51 · nov</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="kpi hero"><div class="n accent">+140</div><div class="l">Nuevos seguidores netos en el trimestre</div></div>
+        <div class="kpi"><div class="n">+264,3%</div><div class="l">Captación mensual de seguidores: septiembre → noviembre</div></div>
+        <div class="kpi"><div class="n accent">90%</div><div class="l">De los nuevos seguidores llegaron en octubre y noviembre</div></div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:88px">Base: 997 seguidores al inicio del período → 1.123 al cierre. <b>Los seguidores totales de octubre y noviembre son estimados.</b></p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>06 · 15</span></div>
+</section></div>
+
+<!-- 07 IG FASE 2 -->
+<div class="stage"><section class="slide s-green">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Instagram · Primeros resultados de la Fase 2</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">SEPTIEMBRE COMO PISO,<br><span class="g">NOVIEMBRE COMO ARRANQUE</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:48px;align-items:end">
+      <!-- visualizaciones -->
+      <div>
+        <div style="font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.1em;color:#CDE3C2;margin-bottom:24px">VISUALIZACIONES</div>
+        <div class="bars" style="--h:300px;--g:60px">
+          <div class="bar"><div class="v">8.600</div><div class="col" style="height:71.7%"></div><div class="x">Sep · piso</div></div>
+          <div class="bar peak"><div class="v">12.000</div><div class="col" style="height:100%"></div><div class="x">Nov · Fase 2</div></div>
+        </div>
+        <div class="baseline"></div>
+        <div class="delta" style="margin-top:22px">+39,5% de visualizaciones</div>
+      </div>
+      <!-- seguidores -->
+      <div>
+        <div style="font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:.1em;color:#CDE3C2;margin-bottom:24px">NUEVOS SEGUIDORES NETOS</div>
+        <div class="bars" style="--h:300px;--g:60px">
+          <div class="bar"><div class="v">14</div><div class="col" style="height:27.5%"></div><div class="x">Sep · piso</div></div>
+          <div class="bar peak"><div class="v">51</div><div class="col" style="height:100%"></div><div class="x">Nov · Fase 2</div></div>
+        </div>
+        <div class="baseline"></div>
+        <div class="delta" style="margin-top:22px">+264,3% de captación mensual</div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:88px">Se compara septiembre (referencia previa) con noviembre (primer mes completo de implementación). <b>Octubre no se atribuye por completo a la Fase 2: la campaña arrancó el 21/10, con el mes ya avanzado.</b></p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>07 · 15</span></div>
+</section></div>
+
+<!-- 08 LINKEDIN GENERALES -->
+<div class="stage"><section class="slide s-paper">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>LinkedIn · Resultados generales</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">UN CANAL CHICO <span class="g">PERO ACTIVO</span></h2>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px">
+      <div class="kpi"><div class="n accent">5.402</div><div class="l">Impresiones orgánicas</div></div>
+      <div class="kpi"><div class="n">685</div><div class="l">Clics en contenido</div></div>
+      <div class="kpi"><div class="n accent">825</div><div class="l">Interacciones totales</div></div>
+      <div class="kpi"><div class="n">15,3%</div><div class="l">Tasa de interacción</div></div>
+      <div class="kpi"><div class="n">120</div><div class="l">Reacciones</div></div>
+      <div class="kpi"><div class="n">19</div><div class="l">Comentarios</div></div>
+      <div class="kpi"><div class="n accent">26</div><div class="l">Publicaciones</div></div>
+      <div class="kpi"><div class="n">100%</div><div class="l">Impresiones orgánicas</div></div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:92px">Período disponible: 1 sep → 29 nov 2026. La tasa de interacción se calcula como interacciones totales (clics incluidos) ÷ impresiones. <b>Los clics son clics en contenido, no necesariamente visitas a la plataforma de donación.</b></p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>08 · 15</span></div>
+</section></div>
+
+<!-- 09 LINKEDIN EVOLUCION -->
+<div class="stage"><section class="slide s-cream">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>LinkedIn · Evolución mensual</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">OCTUBRE, EL MES <span class="g">QUE MÁS RINDIÓ</span></h2>
+
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:64px;margin-top:30px;align-items:end">
+      <div>
+        <div class="legend" style="margin-bottom:22px"><span><i style="background:linear-gradient(180deg,#8CCC7F,#55B74E)"></i>Impresiones</span><span><i style="background:#013528"></i>Clics</span></div>
+        <svg viewBox="0 0 760 420" style="width:100%;height:auto">
+          <line x1="40" y1="366" x2="748" y2="366" stroke="#D8E4C9" stroke-width="2"/>
+          <!-- impression bars: max 2684 -> scale 300px -->
+          <g>
+            <rect x="70"  y="208" width="150" height="158" rx="10" fill="url(#ig2)"/>
+            <rect x="305" y="66"  width="150" height="300" rx="10" fill="#013528"/>
+            <rect x="540" y="220" width="150" height="146" rx="10" fill="url(#ig2)"/>
+          </g>
+          <defs><linearGradient id="ig2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCC7F"/><stop offset="1" stop-color="#55B74E"/></linearGradient></defs>
+          <!-- clics line: 208/377/100 max 377 -> y from 356 up to 150 band over bars -->
+          <polyline points="145,300 380,250 615,330" fill="none" stroke="#F2B705" stroke-width="5"/>
+          <g fill="#013528">
+            <circle cx="145" cy="300" r="7" fill="#F2B705"/><circle cx="380" cy="250" r="8" fill="#F2B705"/><circle cx="615" cy="330" r="7" fill="#F2B705"/>
+          </g>
+          <!-- impression value labels -->
+          <g font-family="Oswald" font-weight="600" font-size="32" fill="#013528" text-anchor="middle">
+            <text x="145" y="194">1.415</text><text x="380" y="52">2.684</text><text x="615" y="206">1.303</text>
+          </g>
+          <!-- clic labels -->
+          <g font-family="Montserrat" font-weight="700" font-size="20" fill="#9A7A05" text-anchor="middle">
+            <text x="145" y="288">208 clics</text><text x="380" y="238">377 clics</text><text x="615" y="318">100 clics</text>
+          </g>
+          <g font-family="Montserrat" font-weight="600" font-size="23" fill="#6F6F6F" text-anchor="middle">
+            <text x="145" y="400">SEPTIEMBRE</text><text x="380" y="400">OCTUBRE</text><text x="615" y="400">NOVIEMBRE</text>
+          </g>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;padding-bottom:30px">
+        <div class="kpi hero"><div class="n accent">+89,7%</div><div class="l">Impresiones, septiembre → octubre</div></div>
+        <div class="kpi"><div class="n">+81,3%</div><div class="l">Clics, septiembre → octubre</div></div>
+        <div class="kpi"><div class="n" style="color:#6F6F6F">−51,5%</div><div class="l">Impresiones en noviembre vs. octubre</div></div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:84px">Octubre concentró el <b>56% de las interacciones del trimestre</b>. La caída de noviembre devuelve el canal a su nivel de base, por encima aún de septiembre en interacción acumulada.</p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>09 · 15</span></div>
+</section></div>
+
+<!-- 10 LINKEDIN LANZAMIENTO -->
+<div class="stage"><section class="slide s-green">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>LinkedIn · Impacto del lanzamiento</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">UNA PUBLICACIÓN <span class="g">MARCÓ EL PICO</span></h2>
+    <p class="lede" style="margin-top:26px;max-width:900px">La publicación del <b class="strong">22 de octubre</b>, un día después del lanzamiento de la Fase 2, fue la de mayor volumen de impresiones de todo el trimestre.</p>
+
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:44px;align-items:center">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="kpi"><div class="n accent">1.663</div><div class="l">Impresiones</div></div>
+        <div class="kpi"><div class="n">109</div><div class="l">Clics</div></div>
+        <div class="kpi"><div class="n accent">47</div><div class="l">Reacciones</div></div>
+        <div class="kpi"><div class="n">16</div><div class="l">Comentarios</div></div>
+      </div>
+      <!-- placeholder for real screenshot -->
+      <div style="border:2px dashed rgba(255,255,255,.3);border-radius:18px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(255,255,255,.04)">
+        <svg style="width:72px;height:80px;color:#8BE37A" viewBox="0 0 120 126"><use href="#sprout"/></svg>
+        <div style="font-family:var(--sans);font-weight:600;font-size:21px;color:#CFE1D6;text-align:center;max-width:380px">Espacio reservado para la captura real de la publicación del 22/10</div>
+        <div style="font-family:var(--sans);font-size:17px;color:#7F9A8C">Reemplazar con el screenshot original — no recrear su diseño</div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:84px">1.663 impresiones = <b>el 30,8% de todo el trimestre en LinkedIn concentrado en un solo posteo.</b> El contenido de lanzamiento, bien ubicado, mueve la aguja más que la frecuencia.</p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>10 · 15</span></div>
+</section></div>
+
+<!-- 11 LINKEDIN PRE vs FASE 2 -->
+<div class="stage"><section class="slide s-paper">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>LinkedIn · Pre Fase 2 vs. Fase 2</div>
+    <h2 class="title" style="margin-top:22px;font-size:66px">MÁS PESO POR DÍA, <span class="g">NO SÓLO POR VOLUMEN</span></h2>
+
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:36px;align-items:center">
+      <table class="tbl">
+        <thead><tr><th>Indicador</th><th>Pre Fase 2<br><span style="font-weight:600;font-size:14px;color:var(--grey-l)">1 sep – 20 oct · 50 días</span></th><th>Fase 2<br><span style="font-weight:600;font-size:14px;color:var(--grey-l)">21 oct – 29 nov · 40 días</span></th></tr></thead>
+        <tbody>
+          <tr class="best"><td>Prom. diario de impresiones</td><td>42,2</td><td>82,3<span class="d">+94,7%</span></td></tr>
+          <tr><td>Impresiones acumuladas</td><td>2.112</td><td>3.290<span class="d">+55,8%</span></td></tr>
+          <tr><td>Reacciones</td><td>35</td><td>85<span class="d">+142,9%</span></td></tr>
+          <tr><td>Interacciones totales</td><td>368</td><td>457<span class="d">+24,2%</span></td></tr>
+          <tr><td>Publicaciones</td><td>9</td><td>17</td></tr>
+          <tr><td>Tasa de interacción</td><td>17,4%</td><td>13,9%</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="kpi hero"><div class="n accent">+94,7%</div><div class="l">Impresiones promedio por día — la comparación justa entre períodos de distinta duración</div></div>
+        <div class="kpi"><div class="n">60,9%</div><div class="l">De las impresiones del trimestre se concentraron desde el lanzamiento de la Fase 2</div></div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:84px">La Fase 2 dura 40 días y el período previo 50: por eso el <b>promedio diario</b> es la métrica comparable. La tasa de interacción baja porque creció la base de impresiones más rápido que las interacciones.</p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>11 · 15</span></div>
+</section></div>
+
+<!-- 12 CONTINUIDAD -->
+<div class="stage"><section class="slide s-cream">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Continuidad de la comunicación</div>
+    <h2 class="title" style="margin-top:26px;font-size:70px">LA FRECUENCIA <span class="g">SE SOSTUVO Y CRECIÓ</span></h2>
+
+    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:64px;margin-top:34px;align-items:end">
+      <div>
+        <div class="legend" style="margin-bottom:24px"><span><i style="background:linear-gradient(180deg,#8CCC7F,#55B74E)"></i>Instagram (posteos + reels)</span><span><i style="background:#013528"></i>LinkedIn</span></div>
+        <div class="bars" style="--h:320px;--g:80px">
+          <div class="bar"><div class="gcol"><div class="col a" style="height:25%"></div><div class="col b" style="height:41.7%"></div></div><div class="x">Septiembre</div></div>
+          <div class="bar"><div class="gcol"><div class="col a" style="height:66.7%"></div><div class="col b" style="height:75%"></div></div><div class="x">Octubre</div></div>
+          <div class="bar"><div class="gcol"><div class="col a" style="height:100%"></div><div class="col b" style="height:100%"></div></div><div class="x">Noviembre</div></div>
+        </div>
+        <div class="baseline"></div>
+        <div style="display:flex;justify-content:space-around;margin-top:14px;font-family:var(--sans);font-weight:600;font-size:19px;color:#6F6F6F">
+          <span>IG 3 · IN 5</span><span>IG 8 · IN 9</span><span>IG 12 · IN 12</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div class="kpi hero"><div class="n accent">49</div><div class="l">Publicaciones entre ambas plataformas en el trimestre</div></div>
+        <div class="kpi"><div class="n">×4</div><div class="l">Instagram cuadruplicó su frecuencia entre septiembre y noviembre (3 → 12)</div></div>
+      </div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:84px">Instagram: 23 piezas (17 posteos + 6 reels). LinkedIn: 26 publicaciones. <b>Más frecuencia no garantiza por sí sola más visualizaciones: noviembre publicó más que octubre y aun así rindió menos en alcance.</b></p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>12 · 15</span></div>
+</section></div>
+
+<!-- 13 APRENDIZAJES -->
+<div class="stage"><section class="slide s-green">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Principales aprendizajes</div>
+    <h2 class="title" style="margin-top:24px;font-size:66px">QUÉ NOS DEJÓ <span class="g">EL TRIMESTRE</span></h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px">
+      <div class="lcard"><div class="hd"><span class="ix">01</span><h3>Más visibilidad en el lanzamiento</h3></div><p>El pico de alcance coincidió con el arranque de la Fase 2, tanto en Instagram como en LinkedIn.</p></div>
+      <div class="lcard"><div class="hd"><span class="ix">02</span><h3>Exposición ante nuevas audiencias</h3></div><p>Casi 8 de cada 10 visualizaciones de Instagram vinieron de no seguidores: la campaña abre la puerta.</p></div>
+      <div class="lcard"><div class="hd"><span class="ix">03</span><h3>Crecimiento de comunidad</h3></div><p>+140 seguidores netos y +14,2%, con 90% de la captación concentrada en octubre y noviembre.</p></div>
+      <div class="lcard"><div class="hd"><span class="ix">04</span><h3>Posicionamiento institucional</h3></div><p>LinkedIn mostró que un solo contenido bien ubicado puede sostener la autoridad de la organización.</p></div>
+      <div class="lcard"><div class="hd"><span class="ix">05</span><h3>Sostener más allá del pico</h3></div><p>El desafío es que el interés no dependa del lanzamiento: la frecuencia sola no alcanza.</p></div>
+      <div class="lcard" style="background:transparent;border-style:dashed;justify-content:center;align-items:center">
+        <svg style="width:64px;height:70px;color:#8BE37A" viewBox="0 0 120 126"><use href="#sprout"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>13 · 15</span></div>
+</section></div>
+
+<!-- 14 PROXIMOS PASOS -->
+<div class="stage"><section class="slide s-paper">
+  <div class="ruler"></div>
+  <div class="pad">
+    <div class="kicker"><span class="dot"></span>Próximos pasos</div>
+    <h2 class="title" style="margin-top:24px;font-size:70px">HACIA DÓNDE <span class="g">EMPUJAMOS</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 56px;margin-top:46px;max-width:1500px">
+      <div style="display:flex;gap:22px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px"><svg class="leaf" style="width:34px;height:34px;margin-top:4px"><use href="#leaf"/></svg><div><div style="font-family:var(--disp);font-weight:600;font-size:30px;text-transform:uppercase;color:var(--green-deep)">Potenciar aliados</div><p class="muted" style="font-size:20px;margin-top:6px">Profundizar las colaboraciones con TECHO y Chamos, sumando sus audiencias.</p></div></div>
+      <div style="display:flex;gap:22px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px"><svg class="leaf" style="width:34px;height:34px;margin-top:4px"><use href="#leaf"/></svg><div><div style="font-family:var(--disp);font-weight:600;font-size:30px;text-transform:uppercase;color:var(--green-deep)">Visibilizar el impacto</div><p class="muted" style="font-size:20px;margin-top:6px">Mostrar avances, testimonios y resultados concretos de las donaciones.</p></div></div>
+      <div style="display:flex;gap:22px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px"><svg class="leaf" style="width:34px;height:34px;margin-top:4px"><use href="#leaf"/></svg><div><div style="font-family:var(--disp);font-weight:600;font-size:30px;text-transform:uppercase;color:var(--green-deep)">Replicar lo que rinde</div><p class="muted" style="font-size:20px;margin-top:6px">Identificar los contenidos de mejor desempeño y repetir su fórmula.</p></div></div>
+      <div style="display:flex;gap:22px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px"><svg class="leaf" style="width:34px;height:34px;margin-top:4px"><use href="#leaf"/></svg><div><div style="font-family:var(--disp);font-weight:600;font-size:30px;text-transform:uppercase;color:var(--green-deep)">Diferenciar por canal</div><p class="muted" style="font-size:20px;margin-top:6px">Estrategia propia para Instagram (alcance) y LinkedIn (institucional).</p></div></div>
+      <div style="display:flex;gap:22px;align-items:flex-start;padding-bottom:22px"><svg class="leaf" style="width:34px;height:34px;margin-top:4px"><use href="#leaf"/></svg><div><div style="font-family:var(--disp);font-weight:600;font-size:30px;text-transform:uppercase;color:var(--green-deep)">Reforzar los CTA</div><p class="muted" style="font-size:20px;margin-top:6px">Llamados a la acción más claros y medición de conversiones a donaciones.</p></div></div>
+    </div>
+    <p class="note" style="position:absolute;left:132px;bottom:84px">Hoy no contamos con métricas de conversión a donación: medirlas es el paso que permitirá conectar alcance con recaudación.</p>
+  </div>
+  <div class="pagefoot"><span class="wm"><svg><use href="#leaf"/></svg>Bastión</span><span>14 · 15</span></div>
+</section></div>
+
+<!-- 15 CONCLUSION -->
+<div class="stage"><section class="slide s-green">
+  <svg class="ghost" style="left:-160px;top:-160px;width:620px;height:620px" viewBox="0 0 120 126"><use href="#sprout"/></svg>
+  <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker" style="position:static;margin-bottom:30px"><span class="dot"></span>Conclusión</div>
+    <h2 class="title" style="font-size:104px;max-width:1500px">DE LA VISIBILIDAD<br>A LA <span class="g">CONFIANZA</span></h2>
+    <p class="lede" style="margin-top:40px;max-width:1240px;font-size:32px">El trimestre dejó alcance nuevo, comunidad en crecimiento y un lanzamiento que movió la aguja. El desafío de la próxima etapa es <b class="strong">transformar esa visibilidad en confianza, compromiso y nuevas donaciones</b>.</p>
+    <div style="margin-top:56px;display:flex;align-items:center;gap:20px">
+      <span class="pagefoot wm" style="position:static;font-size:26px;letter-spacing:.2em"><svg style="width:30px;height:30px"><use href="#leaf"/></svg>BASTIÓN</span>
+      <span style="color:#6E8C7F;font-size:20px;letter-spacing:.14em">· MANTENER EL FUTURO EN PIE</span>
+    </div>
+  </div>
+  <div class="pagefoot"><span></span><span>15 · 15</span></div>
+</section></div>
+
+ </div>
+ <div class="vfoot">Datos: septiembre–noviembre 2026 · Instagram y LinkedIn orgánico · Cifras provistas por Bastión, sin estimar métricas faltantes.</div>
+</div>
+
+<script>
+function fit(){document.querySelectorAll('.stage').forEach(function(st){var s=st.clientWidth/1920;var sl=st.querySelector('.slide');if(sl){sl.style.transform='scale('+s+')';}});}
+addEventListener('resize',fit);fit();
+addEventListener('load',fit);
+</script>
+</body>
+</html>
