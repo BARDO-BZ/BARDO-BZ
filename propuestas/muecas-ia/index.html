@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muecas · Implementación de IA · Bardo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#0A0A0A; --blanco:#EDEDEF; --coral:#FD8477; --gris:#9B9BA3; --g2:#1A1A1A; --linea:#2A2A2E;
+  --techo:#0092DD; --techo-dk:#0069B4;
+  --cli:#C9A27E; --cli-dk:#2B2118;
+  --pad:clamp(28px,7vw,120px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{background:var(--negro);color:var(--blanco);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+
+/* ---------- slide base ---------- */
+.s{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;overflow:hidden;
+   padding:clamp(56px,9vh,110px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.s.negro{background:var(--negro);color:var(--blanco)}
+.s.blanco{background:var(--blanco);color:var(--negro)}
+.s.coral{background:var(--coral);color:var(--negro)}
+.s.techo{background:var(--techo);color:#fff}
+.s.cliente{background:var(--cli);color:var(--cli-dk)}
+.num{position:absolute;right:clamp(18px,3vw,44px);bottom:clamp(16px,3vh,34px);font:500 12px 'IBM Plex Mono';opacity:.5;letter-spacing:.08em}
+.lbl{position:absolute;left:clamp(14px,2.2vw,34px);top:clamp(56px,9vh,110px);writing-mode:vertical-rl;transform:rotate(180deg);
+     font:500 11px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;opacity:.45}
+.lbl.b{top:auto;bottom:clamp(56px,9vh,110px)}
+@media(max-width:760px){.lbl{display:none}}
+
+/* ---------- type ---------- */
+.huge{font:800 clamp(56px,11vw,190px)/.9 Manrope;letter-spacing:-.035em}
+.h1{font:800 clamp(44px,7.4vw,128px)/.95 Manrope;letter-spacing:-.03em}
+.h2{font:800 clamp(34px,4.9vw,84px)/1 Manrope;letter-spacing:-.025em}
+.h3{font:700 clamp(24px,2.9vw,46px)/1.08 Manrope;letter-spacing:-.015em}
+.h4{font:700 clamp(19px,1.7vw,27px)/1.18 Manrope;letter-spacing:-.01em}
+.lead{font:400 clamp(17px,1.45vw,23px)/1.5 'Plus Jakarta Sans';max-width:58ch}
+.txt{font:400 clamp(14px,1.08vw,17px)/1.5 'Plus Jakarta Sans'}
+.mono{font:500 clamp(11px,.85vw,13px) 'IBM Plex Mono';letter-spacing:.12em;text-transform:uppercase}
+.em{color:var(--coral)} .em2{color:var(--gris)}
+.blanco .em2{color:#6B6B73}
+.coral .em{color:#fff} .coral .em2{color:rgba(10,10,10,.5)}
+.mt1{margin-top:clamp(10px,1.4vh,16px)} .mt2{margin-top:clamp(18px,2.8vh,32px)} .mt3{margin-top:clamp(28px,5vh,60px)}
+.src{font:400 11px 'IBM Plex Mono';letter-spacing:.06em;opacity:.55;margin-top:clamp(24px,4vh,48px)}
+
+/* ---------- layout bits ---------- */
+.cols{display:grid;gap:clamp(18px,3vw,56px)}
+.c2{grid-template-columns:repeat(2,1fr)} .c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.c3,.c4{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.c2,.c3,.c4{grid-template-columns:1fr}}
+.stat{border-top:1px solid currentColor;padding-top:clamp(12px,2vh,20px)}
+.blanco .stat{border-color:#c9c9cf} .negro .stat{border-color:var(--linea)}
+.stat .n{font:800 clamp(44px,6vw,104px)/1 Manrope;letter-spacing:-.03em;color:var(--coral)}
+.card{background:#fff;border-radius:16px;padding:clamp(18px,2vw,30px);border:1px solid #DEDEE3}
+.negro .card{background:var(--g2);border-color:var(--linea)}
+.card .ico{width:34px;height:34px;color:var(--coral);margin-bottom:14px}
+.card .ico svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* sim = dato simulado / placeholder del boceto (borrar esta regla para la versión final) */
+.sim{position:relative;outline:1px dashed rgba(155,155,163,.7);outline-offset:8px;border-radius:2px}
+.sim::after{content:"simulado";position:absolute;top:-22px;right:0;font:500 9px 'IBM Plex Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.sim.ph::after{content:"a definir"}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.on .rv{opacity:1;transform:none}
+.on .d1{transition-delay:.08s}.on .d2{transition-delay:.16s}.on .d3{transition-delay:.24s}.on .d4{transition-delay:.32s}.on .d5{transition-delay:.4s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* recurso de marca */
+.rec{position:absolute;right:calc(min(70vh,70vw) * -.28);top:50%;transform:translateY(-50%);width:min(70vh,70vw);opacity:.14;pointer-events:none}
+
+/* ---------- 06 barras pymes ---------- */
+.bars{display:flex;align-items:flex-end;gap:clamp(12px,2.4vw,40px);height:clamp(200px,38vh,380px);border-bottom:1px solid #c9c9cf;padding:0 4px}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars .b i{display:block;background:var(--negro);border-radius:10px 10px 0 0;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.on .bars .b i{height:var(--h)}
+.bars .b:first-child i{background:var(--coral)}
+.bars-x{display:flex;justify-content:space-between;margin-top:12px;font:500 12px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:#6B6B73}
+.bars-x span:first-child{color:var(--coral)}
+
+/* ---------- TECHO ---------- */
+.fred{font-family:'Fredoka',sans-serif}
+.techo-logo{height:clamp(22px,2.4vw,34px);width:auto}
+.mock{position:absolute;right:calc(var(--pad) * -.6);top:50%;width:min(58vw,980px);transform:translateY(-50%) rotate(-3deg);
+      border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,40,80,.45);background:#fff}
+.mock .bar{height:28px;background:#EEF0F3;display:flex;align-items:center;gap:7px;padding:0 12px}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#D5D8DE}
+@media(max-width:900px){.mock{position:relative;right:auto;top:auto;transform:rotate(-2deg);width:100%;margin-top:32px}}
+.portada-txt{max-width:min(40vw,560px);position:relative;z-index:2}
+@media(max-width:900px){.portada-txt{max-width:none}}
+
+.agentes{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,18px)}
+@media(max-width:900px){.agentes{grid-template-columns:repeat(3,1fr)}}
+.ag{background:#fff;color:#1b1b1f;border-radius:18px;padding:clamp(12px,1.2vw,18px) 10px;text-align:center}
+.ag img{width:clamp(52px,5.2vw,84px);height:clamp(52px,5.2vw,84px);border-radius:50%;margin:0 auto;background:#EEF3F8}
+.ag b{font:600 clamp(15px,1.25vw,20px) Fredoka;display:block;margin-top:8px}
+.ag span{font:400 clamp(11px,.85vw,13px)/1.3 'Plus Jakarta Sans';color:#6b6f78;display:block;margin-top:2px}
+.ag em{display:inline-block;font:500 10px 'Plus Jakarta Sans';font-style:normal;border-radius:99px;padding:2px 8px;margin-top:8px}
+.t1{background:#DBE7FF;color:#1D3FA8}.t2{background:#E8F8C8;color:#3D6B10}.t3{background:#F1E4FF;color:#7B2FC9}.t4{background:#FFE9D6;color:#9A4A12}.t5{background:#E0F4FF;color:#00679C}
+.chip{display:inline-block;border-radius:99px;padding:6px 14px;font:500 13px 'Plus Jakarta Sans';margin:0 6px 6px 0}
+
+.rol{background:#fff;border:1px solid #DEDEE3;border-radius:18px;padding:clamp(18px,1.8vw,28px)}
+.rol .top{display:flex;align-items:center;gap:14px}
+.rol .top img{width:58px;height:58px;border-radius:50%;background:#EEF3F8}
+.rol .top b{font:600 22px Fredoka;display:block}
+.rol .top span{font:400 13px 'Plus Jakarta Sans';color:#6b6f78}
+.esc{margin-top:16px;display:grid;gap:8px}
+.esc div{display:grid;grid-template-columns:82px 1fr;gap:10px;font:400 14px/1.4 'Plus Jakarta Sans';align-items:baseline}
+.esc div b{font:500 10px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;padding:4px 0;border-radius:6px;text-align:center}
+.esc .solo b{background:#E8F8C8;color:#3D6B10}.esc .ok b{background:#DBE7FF;color:#1D3FA8}.esc .nunca b{background:#FFE1DD;color:#B23A2C}
+
+/* ---------- etapas ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,24px)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.step{border-top:3px solid var(--negro);padding-top:14px}
+.step.open{border-top-style:dashed;border-top-color:#9B9BA3}
+.step b{font:500 12px 'IBM Plex Mono';color:var(--coral);letter-spacing:.1em}
+.step span{display:block;font:700 clamp(18px,1.7vw,26px)/1.12 Manrope;margin-top:8px;letter-spacing:-.01em}
+.step.open span{color:#6B6B73}
+.etapa .mono{color:var(--coral)}
+
+/* ---------- equipo ---------- */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px)}
+@media(max-width:900px){.team{grid-template-columns:1fr 1fr}}
+.pp .ph{aspect-ratio:4/5;background:rgba(10,10,10,.88);border-radius:14px;display:flex;align-items:flex-end;padding:16px;
+        font:800 clamp(40px,5vw,80px)/1 Manrope;color:var(--coral);letter-spacing:-.03em}
+.pp b{font:700 clamp(18px,1.6vw,24px) Manrope;display:block;margin-top:14px}
+.pp span{font:400 clamp(13px,1vw,15px)/1.4 'Plus Jakarta Sans';color:rgba(10,10,10,.62)}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:var(--negro);border:1px solid var(--coral);
+     border-radius:999px;padding:16px 28px;font:700 16px Manrope;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--blanco);border-color:rgba(237,237,239,.5)}
+.btn.ghost:hover{border-color:var(--coral);color:var(--coral)}
+
+.scrollhint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);font:500 11px 'IBM Plex Mono';letter-spacing:.14em;color:var(--gris);z-index:10;transition:opacity .4s;mix-blend-mode:difference}
+.scrolled .scrollhint{opacity:0}
+</style>
+</head>
+<body>
+
+<!-- 01 · hola -->
+<section class="s negro" data-section="hola">
+  <div class="h1 rv">Primero,<br><span class="em">hola.</span></div>
+  <div class="num">01</div>
+</section>
+
+<!-- 02 · somos -->
+<section class="s negro" data-section="somos">
+  <div class="h1 rv">Somos <span class="em">Bardo.</span></div>
+  <div class="h3 em2 rv d1 mt2">Potenciamos tu propósito.</div>
+  <div class="num">02</div>
+</section>
+
+<!-- 03 · statement -->
+<section class="s coral" data-section="statement">
+  <img class="rec" src="https://pub-c89d1d592e944858ae2c32de1842173c.r2.dev/brand/recursos-negro/recurso-01-engranaje-curvas-radiales.png" alt="">
+  <div class="lbl">Muecas · Propuesta</div><div class="lbl b">Bardo</div>
+  <div class="huge rv" style="position:relative">Cómo<br>implementar IA<br><span class="em">para humanos.</span></div>
+  <div class="num">03</div>
+</section>
+
+<!-- 04 · 88% -->
+<section class="s negro" data-section="norma">
+  <div class="lbl">Muecas · Contexto</div><div class="lbl b">Bardo</div>
+  <div class="mono em2 rv">La IA ya es la norma</div>
+  <div class="rv d1" style="font:800 clamp(120px,24vw,400px)/.82 Manrope;letter-spacing:-.05em;color:var(--coral);margin-top:12px">88%</div>
+  <div class="h3 rv d2 mt2">de las organizaciones ya usa IA<br>en al menos un área.</div>
+  <div class="src rv d3">McKinsey &amp; Company · The State of AI in 2025</div>
+  <div class="num">04</div>
+</section>
+
+<!-- 05 · usarla bien -->
+<section class="s blanco" data-section="brecha">
+  <div class="lbl">Muecas · Contexto</div><div class="lbl b">Bardo</div>
+  <div class="h2 rv" style="max-width:17ch">Que todo el mundo la use <span class="em">no quiere decir que se esté usando bien.</span></div>
+  <div class="cols c2 mt3" style="max-width:1100px">
+    <div class="stat rv d1"><div class="n">2 de 3</div><div class="lead mt1">empresas todavía la están probando: no lograron llevarla a toda la organización.</div></div>
+    <div class="stat rv d2"><div class="n">39%</div><div class="lead mt1">ve algún impacto en sus resultados. En la mayoría, menor al 5%.</div></div>
+  </div>
+  <div class="src rv d3">McKinsey &amp; Company · The State of AI in 2025</div>
+  <div class="num">05</div>
+</section>
+
+<!-- 06 · pymes -->
+<section class="s blanco" data-section="pymes">
+  <div class="lbl">Muecas · Contexto</div><div class="lbl b">Bardo</div>
+  <div class="cols c2" style="align-items:end">
+    <div>
+      <div class="h2 rv">Y las pymes<br><span class="em">vienen más atrás.</span></div>
+      <div class="lead em2 rv d1 mt2">Cuanto más grande es la empresa, más lejos llegó con la IA. Las más chicas se quedan más tiempo probando.</div>
+    </div>
+    <div class="rv d2">
+      <div class="mono em2" style="margin-bottom:18px">Empresas que ya llevaron la IA a toda la organización</div>
+      <div class="bars">
+        <div class="b"><i style="--h:61%"></i></div>
+        <div class="b"><i style="--h:55%"></i></div>
+        <div class="b"><i style="--h:65%"></i></div>
+        <div class="b"><i style="--h:84%"></i></div>
+        <div class="b"><i style="--h:100%"></i></div>
+      </div>
+      <div class="bars-x"><span>Más chicas</span><span>Más grandes →</span></div>
+    </div>
+  </div>
+  <div class="src rv d3">McKinsey &amp; Company · The State of AI in 2025 · fase de uso de IA según facturación de la empresa</div>
+  <div class="num">06</div>
+</section>
+
+<!-- 07 · frase -->
+<section class="s negro" data-section="punto">
+  <div class="lbl">Muecas · El punto</div><div class="lbl b">Bardo</div>
+  <div class="h1 rv">La IA amplifica<br>lo que ya existe.</div>
+  <div class="h1 em rv d1">Para bien o para mal.</div>
+  <div class="lead em2 rv d2 mt3" style="max-width:52ch">Las herramientas son las mismas para todos. Lo que cambia es el criterio y la forma de trabajar de cada equipo. Por eso empezamos por las personas.</div>
+  <div class="num">07</div>
+</section>
+
+<!-- 08 · portada caso TECHO -->
+<section class="s techo" data-section="caso">
+  <div class="lbl">Caso de estudio</div><div class="lbl b">Bardo</div>
+  <div class="portada-txt">
+    <img class="techo-logo rv" src="img/techo-logo-blanco.svg" alt="TECHO">
+    <div class="mono rv d1 mt3" style="opacity:.8">Caso de estudio</div>
+    <div class="h2 rv d1 mt1">TECHO<br>Oficina Internacional</div>
+    <div class="lead rv d2 mt2" style="opacity:.9">Una cuadrilla de agentes de IA para el trabajo de todos los días.</div>
+  </div>
+  <div class="mock"><div class="rv d3"><div class="bar"><i></i><i></i><i></i></div><img src="img/cuadrilla-top.jpg" alt="La Cuadrilla de TECHO"></div></div>
+  <div class="num">08</div>
+</section>
+
+<!-- 09 · el desafío -->
+<section class="s blanco" data-section="desafio">
+  <div class="lbl">Caso · TECHO</div><div class="lbl b">Bardo</div>
+  <div class="mono em2 rv">El desafío</div>
+  <div class="h2 rv d1 mt1" style="max-width:20ch">Un equipo repartido en varios países, <span class="em">con el día lleno de coordinación.</span></div>
+  <div class="cols c3 mt3 sim">
+    <div class="rv d2"><div class="h4">Cuatro bandejas</div><div class="txt em2 mt1">Mail, Slack, reuniones y tareas, cada una por su lado y sin una sola lista de pendientes.</div></div>
+    <div class="rv d3"><div class="h4">Información que se pierde</div><div class="txt em2 mt1">Lo que se acordaba en una reunión se diluía en los pasamanos entre personas y países.</div></div>
+    <div class="rv d4"><div class="h4">Poco tiempo para lo de fondo</div><div class="txt em2 mt1">Buena parte de la semana se iba en ordenar, responder y perseguir seguimientos.</div></div>
+  </div>
+  <div class="num">09</div>
+</section>
+
+<!-- 10 · la cuadrilla -->
+<section class="s techo" data-section="cuadrilla">
+  <div class="lbl">Caso · TECHO</div><div class="lbl b">Bardo</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+    <div>
+      <div class="fred rv" style="font-weight:600;font-size:clamp(34px,4.4vw,72px);line-height:1">La Cuadrilla de TECHO</div>
+      <div class="lead rv d1 mt1" style="opacity:.9">Once agentes con nombre, cara y una misión cada uno. Y Techita, para todo TECHO.</div>
+    </div>
+    <img class="techo-logo rv d1" src="img/techo-logo-blanco.svg" alt="TECHO">
+  </div>
+  <div class="agentes mt3">
+    <div class="ag rv d1"><img src="img/av/alba.webp" alt=""><b>Alba</b><span>Abre y cierra el día</span><em class="t1">Coordina</em></div>
+    <div class="ag rv d1"><img src="img/av/sereno.webp" alt=""><b>Sereno</b><span>Vigila lo que corre solo</span><em class="t1">Coordina</em></div>
+    <div class="ag rv d2"><img src="img/av/pepa.webp" alt=""><b>Pepa</b><span>Prepara las reuniones</span><em class="t2">Capta</em></div>
+    <div class="ag rv d2"><img src="img/av/mora.webp" alt=""><b>Mora</b><span>Mails en cero</span><em class="t2">Capta</em></div>
+    <div class="ag rv d2"><img src="img/av/simon.webp" alt=""><b>Simón</b><span>Slack en cero</span><em class="t2">Capta</em></div>
+    <div class="ag rv d3"><img src="img/av/ciro.webp" alt=""><b>Ciro</b><span>Cierra reuniones</span><em class="t2">Capta</em></div>
+    <div class="ag rv d3"><img src="img/av/tic.webp" alt=""><b>Tic</b><span>Ordena todas las tareas</span><em class="t3">Ordena</em></div>
+    <div class="ag rv d3"><img src="img/av/fierro.webp" alt=""><b>Fierro</b><span>IA y datos</span><em class="t4">Ejecuta</em></div>
+    <div class="ag rv d4"><img src="img/av/ofelia.webp" alt=""><b>Ofelia</b><span>Fundraising</span><em class="t4">Ejecuta</em></div>
+    <div class="ag rv d4"><img src="img/av/margot.webp" alt=""><b>Margot</b><span>Secretaría del Bureau</span><em class="t4">Ejecuta</em></div>
+    <div class="ag rv d4"><img src="img/av/pascal.webp" alt=""><b>Pascal</b><span>Caja y control de gestión</span><em class="t4">Ejecuta</em></div>
+    <div class="ag rv d5"><img src="img/av/techita.webp" alt=""><b>Techita</b><span>La agente de todo TECHO</span><em class="t5">Para todos</em></div>
+  </div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 · un agente para cada rol -->
+<section class="s blanco" data-section="roles">
+  <div class="lbl">Caso · TECHO</div><div class="lbl b">Bardo</div>
+  <div class="h2 rv">Un agente <span class="em">para cada rol.</span></div>
+  <div class="lead em2 rv d1 mt1">Cada uno con su misión, sus tareas y sus permisos, pensado para trabajar en conjunto con los demás.</div>
+  <div class="cols c3 mt3">
+    <div class="rol rv d2">
+      <div class="top"><img src="img/av/mora.webp" alt=""><div><b class="fred">Mora</b><span>Mails en cero</span></div></div>
+      <div class="esc">
+        <div class="solo"><b>Sola</b><span>Ordena la bandeja y marca lo que espera respuesta.</span></div>
+        <div class="ok"><b>Con OK</b><span>Responde. Cada respuesta queda en borrador.</span></div>
+        <div class="nunca"><b>Nunca</b><span>Reenvía un mail fuera del equipo.</span></div>
+      </div>
+    </div>
+    <div class="rol rv d3">
+      <div class="top"><img src="img/av/tic.webp" alt=""><div><b class="fred">Tic</b><span>Ordena todas las tareas</span></div></div>
+      <div class="esc">
+        <div class="solo"><b>Solo</b><span>Arma la cola del día: prioridad y primer paso.</span></div>
+        <div class="ok"><b>Con OK</b><span>Carga las tareas que le pasan los demás.</span></div>
+        <div class="nunca"><b>Nunca</b><span>Ejecuta una tarea. Dice quién la hace.</span></div>
+      </div>
+    </div>
+    <div class="rol rv d4">
+      <div class="top"><img src="img/av/ciro.webp" alt=""><div><b class="fred">Ciro</b><span>Cierra reuniones</span></div></div>
+      <div class="esc">
+        <div class="solo"><b>Solo</b><span>Resume la reunión y saca las tareas con fecha.</span></div>
+        <div class="ok"><b>Con OK</b><span>Manda el mail de seguimiento.</span></div>
+        <div class="nunca"><b>Nunca</b><span>Comparte lo hablado fuera del equipo.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="txt em2 rv d5 mt2">Todo arranca “con OK”. La autonomía sube de a un escalón, a medida que el equipo gana confianza.</div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 · impacto -->
+<section class="s negro" data-section="impacto">
+  <div class="lbl">Caso · TECHO</div><div class="lbl b">Bardo</div>
+  <div class="mono em2 rv">Lo que cambió</div>
+  <div class="cols c3 mt2 sim">
+    <div class="stat rv d1"><div class="n">5 min</div><div class="lead mt1">después de cada reunión ya hay resumen, tareas con fecha y seguimiento en borrador.</div></div>
+    <div class="stat rv d2"><div class="n">~6 h</div><div class="lead mt1">por persona, por semana, que dejaron de irse en ordenar mails, Slack y tareas.</div></div>
+    <div class="stat rv d3"><div class="n">1</div><div class="lead mt1">sola lista de trabajo por día, en lugar de cuatro bandejas.</div></div>
+  </div>
+  <div class="h3 rv d4 mt3">Y nada sale sin <span class="em">el OK de una persona.</span></div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 · bisagra -->
+<section class="s coral" data-section="bisagra">
+  <div class="lbl">Muecas · El punto</div><div class="lbl b">Bardo</div>
+  <div class="h1 rv">Cada equipo<br>arma su propia<br><span class="em">cuadrilla.</span></div>
+  <div class="lead rv d1 mt2" style="color:rgba(10,10,10,.65)">El mismo método sirve para otros procesos, otros equipos y otras herramientas.</div>
+  <div class="num">13</div>
+</section>
+
+<!-- 14 · cliente -->
+<section class="s cliente" data-section="cliente">
+  <div class="lbl">Muecas · Propuesta</div><div class="lbl b">Bardo</div>
+  <div class="mono rv" style="opacity:.65">Propuesta de trabajo</div>
+  <img class="rv d1 mt2" src="img/muecas-logo.webp" alt="Muecas" style="width:min(62vw,760px);height:auto">
+  <div class="h3 rv d2 mt3">Implementación de IA<br>para el equipo.</div>
+  <div class="num">14</div>
+</section>
+
+<!-- 15 · cinco etapas -->
+<section class="s blanco" data-section="etapas">
+  <div class="lbl">Muecas · Cómo</div><div class="lbl b">Bardo</div>
+  <div class="huge rv">5 etapas.</div>
+  <div class="lead em2 rv d1 mt2">Las tres primeras son comunes a todos los proyectos. Las últimas dos se definen a partir de lo que salga de ellas.</div>
+  <div class="steps mt3">
+    <div class="step rv d1"><b>01</b><span>Kickoff</span></div>
+    <div class="step rv d2"><b>02</b><span>Escucha y capacitación</span></div>
+    <div class="step rv d3"><b>03</b><span>Mapeo de procesos</span></div>
+    <div class="step open rv d4"><b>04</b><span>Plan de trabajo</span></div>
+    <div class="step open rv d5"><b>05</b><span>Implementación</span></div>
+  </div>
+  <div class="num">15</div>
+</section>
+
+<!-- 16 · etapas 01 y 02 -->
+<section class="s blanco" data-section="etapas-1-2">
+  <div class="lbl">Muecas · Cómo</div><div class="lbl b">Bardo</div>
+  <div class="cols c2">
+    <div class="etapa rv">
+      <div class="mono">01 · Kickoff</div>
+      <div class="h3 mt1">Una sesión con dirección y con quienes llevan cada proceso.</div>
+      <div class="lead em2 mt2">Para entender el estado y las necesidades de la empresa antes de encarar el proyecto.</div>
+    </div>
+    <div class="etapa rv d2">
+      <div class="mono">02 · Escucha y capacitación</div>
+      <div class="h3 mt1">Relevamos al equipo antes de mostrar nada.</div>
+      <div class="lead em2 mt2">Cómo usan la IA hoy, qué les entusiasma y qué les preocupa. Después, primeras capacitaciones para tener un lenguaje común y que nadie lo viva como una amenaza.</div>
+    </div>
+  </div>
+  <div class="num">16</div>
+</section>
+
+<!-- 17 · etapa 03 -->
+<section class="s blanco" data-section="etapa-3">
+  <div class="lbl">Muecas · Cómo</div><div class="lbl b">Bardo</div>
+  <div class="etapa rv"><div class="mono">03 · Mapeo de procesos</div></div>
+  <div class="h2 rv d1 mt1">Buscamos identificar<br><span class="em">cuatro tipos de tareas.</span></div>
+  <div class="cols c4 mt3">
+    <div class="card rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/></svg></div><div class="h4">Sacarnos de encima</div><div class="txt em2 mt1">Lo tedioso y lo que genera errores en los pasamanos.</div></div>
+    <div class="card rv d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div class="h4">Potenciar</div><div class="txt em2 mt1">Lo que ya hacemos y podría salir mejor o más rápido.</div></div>
+    <div class="card rv d3"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/></svg></div><div class="h4">Inventar</div><div class="txt em2 mt1">Flujos de trabajo que hoy no existen.</div></div>
+    <div class="card rv d4"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div class="h4">Cuidar</div><div class="txt em2 mt1">Lo que tiene que seguir en manos de las personas.</div></div>
+  </div>
+  <div class="num">17</div>
+</section>
+
+<!-- 18 · etapas 04 y 05 -->
+<section class="s blanco" data-section="etapas-4-5">
+  <div class="lbl">Muecas · Cómo</div><div class="lbl b">Bardo</div>
+  <div class="cols c2">
+    <div class="etapa rv">
+      <div class="mono">04 · Plan de trabajo</div>
+      <div class="h3 mt1">Priorizamos juntos qué va primero.</div>
+      <div class="lead em2 mt2">Según el impacto, el esfuerzo y quién se hace cargo de cada cosa.</div>
+    </div>
+    <div class="etapa rv d2">
+      <div class="mono">05 · Implementación</div>
+      <div class="h3 mt1">Lo armamos y acompañamos al equipo en el uso.</div>
+      <div class="lead em2 mt2">Automatizaciones, agentes, bases de conocimiento: la herramienta se elige según cada caso.</div>
+    </div>
+  </div>
+  <div class="txt em2 rv d3 mt3" style="border-top:1px dashed #9B9BA3;padding-top:16px;max-width:none">// El alcance de estas dos etapas se define con lo que salga del kickoff, la escucha y el mapeo de procesos.</div>
+  <div class="num">18</div>
+</section>
+
+<!-- 19 · qué se llevan -->
+<section class="s negro" data-section="entregables">
+  <div class="lbl">Muecas · Qué se llevan</div><div class="lbl b">Bardo</div>
+  <div class="h2 rv">Qué se <span class="em">llevan.</span></div>
+  <div class="cols c3 mt3">
+    <div class="card rv d1"><div class="h4">Diagnóstico</div><div class="txt em2 mt1">Cómo se usa la IA hoy y cómo la vive el equipo.</div></div>
+    <div class="card rv d1"><div class="h4">Un lenguaje común</div><div class="txt em2 mt1">Equipo capacitado y con expectativas claras.</div></div>
+    <div class="card rv d2"><div class="h4">Mapa de procesos</div><div class="txt em2 mt1">Qué se automatiza, qué se potencia y qué se cuida.</div></div>
+    <div class="card rv d2"><div class="h4">Normas de convivencia</div><div class="txt em2 mt1">Cómo usamos la IA entre todos, escritas con el equipo.</div></div>
+    <div class="card rv d3"><div class="h4">Plan priorizado</div><div class="txt em2 mt1">Qué va primero y quién responde por cada cosa.</div></div>
+    <div class="card rv d3"><div class="h4">Primeras implementaciones</div><div class="txt em2 mt1">Funcionando y en uso.</div></div>
+  </div>
+  <div class="num">19</div>
+</section>
+
+<!-- 20 · inversión -->
+<section class="s blanco" data-section="inversion">
+  <div class="lbl">Muecas · Inversión</div><div class="lbl b">Bardo</div>
+  <div class="h2 rv">Inversión.</div>
+  <div class="cols c2 mt3" style="max-width:1100px">
+    <div class="card rv d1 sim ph"><div class="mono em">Etapas 01 → 03</div><div class="h2 mt1">USD X.XXX</div><div class="txt em2 mt1">Kickoff, escucha y capacitación, mapeo de procesos.</div></div>
+    <div class="card rv d2"><div class="mono em">Etapas 04 → 05</div><div class="h2 mt1" style="font-size:clamp(30px,3.6vw,60px)">A presupuestar</div><div class="txt em2 mt1">Según el plan de trabajo que salga de las etapas anteriores.</div></div>
+  </div>
+  <div class="txt em2 rv d3 mt2">// Herramientas y licencias de terceros, aparte.<br>// Valores en USD.</div>
+  <div class="num">20</div>
+</section>
+
+<!-- 21 · equipo -->
+<section class="s coral" data-section="equipo">
+  <div class="lbl">Muecas · Quién</div><div class="lbl b">Bardo</div>
+  <div class="h2 rv">Quién.</div>
+  <div class="team mt3">
+    <div class="pp rv d1"><div class="ph">F</div><b>Fede</b><span>Facilitación y estrategia</span></div>
+    <div class="pp rv d2"><div class="ph">G</div><b>Gonza</b><span>Facilitación y estrategia</span></div>
+    <div class="pp rv d3"><div class="ph">R</div><b>Rama</b><span>Agentes y automatizaciones</span></div>
+    <div class="pp rv d4"><div class="ph">L</div><b>Lara</b><span>Desarrollo web e implementación de herramientas</span></div>
+  </div>
+  <div class="num">21</div>
+</section>
+
+<!-- 22 · frase -->
+<section class="s negro" data-section="frase">
+  <div class="h1 rv"><span class="em">Moverse rápido</span><br>no alcanza.</div>
+  <div class="h1 rv d1">Hay que moverse<br>con criterio.</div>
+  <div class="num">22</div>
+</section>
+
+<!-- 23 · cierre -->
+<section class="s negro" data-section="cierre">
+  <div class="huge rv">Hagamos<br><span class="em">bardo</span> juntos.</div>
+  <div class="rv d2 mt3" style="display:flex;gap:14px;flex-wrap:wrap">
+    <a class="btn" href="mailto:hola@bardo.bz?subject=Propuesta%20Muecas%20%C2%B7%20IA">Aceptar propuesta →</a>
+    <a class="btn ghost" href="mailto:hola@bardo.bz">hola@bardo.bz</a>
+  </div>
+  <div class="num">23</div>
+</section>
+
+<!-- 24 · logo -->
+<section class="s coral" data-section="logo" style="align-items:center;text-align:center">
+  <img src="img/bardo-blanco.svg" alt="Bardo" style="width:min(22vw,32vh);filter:invert(1)" class="rv">
+  <div class="mono rv d1 mt3">→ Potenciamos tu propósito · bardo.bz</div>
+  <div class="num">24</div>
+</section>
+
+<div class="scrollhint">↓ SCROLL</div>
+
+<script>
+// reveal por slide
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), { threshold: .35 });
+document.querySelectorAll('.s').forEach(s => io.observe(s));
+addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 40), { passive: true });
+// teclado
+const slides = [...document.querySelectorAll('.s')];
+addEventListener('keydown', e => {
+  const k = e.key; const next = ['ArrowDown','ArrowRight','PageDown',' '].includes(k), prev = ['ArrowUp','ArrowLeft','PageUp'].includes(k);
+  if (!next && !prev) return; e.preventDefault();
+  const i = slides.findIndex(s => s.getBoundingClientRect().top > -innerHeight / 2);
+  const t = slides[Math.max(0, Math.min(slides.length - 1, (i < 0 ? slides.length - 1 : i) + (next ? 1 : -1)))];
+  t.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
